@@ -1,0 +1,37 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+MemoryCaptures/
+
+# Unity 6
+.utmp/
+
+# Android / IL2CPP
+build-*_BackUpThisFolder_ButDontShipItWithYourGame/
+build-*_BurstDebugInformation_DoNotShip/
+QCAR/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Visual Studio
+*.csproj
+*.sln
+*.slnx
+*.unityproj
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+
+# Builds
+*.apk
+*.aab
