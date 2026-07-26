@@ -7,21 +7,15 @@ public class NavigationManager : MonoBehaviour
     public Transform[] points;
     public RouteGenerator routeGenerator;
     public TextMeshProUGUI instructionText;
+    public TextMeshProUGUI distanceText;
     public float arrivalDistance = 1.5f;
 
     private int currentPoint = 0;
 
-    void Start()
-    {
-        UpdateInstruction();
-    }
-
-    void Update()
+   void Update()
     {
         if (player == null || points.Length == 0)
             return;
-
-        UpdateInstruction();
 
         if (currentPoint >= points.Length)
             return;
@@ -31,6 +25,9 @@ public class NavigationManager : MonoBehaviour
             points[currentPoint].position
         );
 
+        instructionText.text = "Sigue recto";
+        distanceText.text = Mathf.Round(distance) + " m";
+
         if (distance <= arrivalDistance)
         {
             Debug.Log("Punto alcanzado: " + (currentPoint + 1));
@@ -39,25 +36,13 @@ public class NavigationManager : MonoBehaviour
             if (currentPoint < points.Length - 1)
             {
                 routeGenerator.ShowSegment(currentPoint);
-                UpdateInstruction();
             }
             else
             {
                 routeGenerator.HideAllSegments();
-                instructionText.text = "Has llegado a Facultad de Ingeniería";
+                instructionText.text = "Has llegado";
+                distanceText.text = "";
             }
         }
-    }
-
-    void UpdateInstruction()
-    {
-        float distance = Vector3.Distance(
-        player.position,
-        points[currentPoint].position
-    );
-
-    instructionText.text =
-        "Sigue recto\n" +
-        Mathf.Round(distance) + " m";
     }
 }

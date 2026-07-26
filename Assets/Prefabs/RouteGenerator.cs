@@ -33,16 +33,18 @@ public class RouteGenerator : MonoBehaviour
             {
                 Vector3 position =
                     start + direction.normalized * spacing * j;
+                position.y += 0.01f;
+                Quaternion rotation = Quaternion.LookRotation(direction);
 
                 GameObject arrow = Instantiate(
-                    arrowPrefab,
+                     arrowPrefab,
                     position,
-                    Quaternion.LookRotation(direction),
+                    rotation,
                     segment.transform
                 );
 
                 arrow.transform.localScale =
-                    new Vector3(0.2f, 0.05f, 0.5f);
+                     new Vector3(0.35f, 0.01f, 0.65f);
             }
 
             segments.Add(segment);
